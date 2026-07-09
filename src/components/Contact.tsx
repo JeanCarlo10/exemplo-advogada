@@ -156,7 +156,7 @@ const Contact = () => {
                 </a>
 
                 <a
-                  href={MAPS_LINK}
+                  href="#"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="md:col-span-2 flex flex-col items-center md:items-start text-center md:text-left group transition-all duration-300 hover:-translate-y-1"

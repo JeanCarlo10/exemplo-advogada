@@ -102,6 +102,32 @@ export default function Header() {
     };
   }, [isMobileMenuOpen]);
 
+  const containerVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.08,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: {
+      opacity: 0,
+      y: 35,
+      filter: "blur(4px)",
+    },
+    show: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: {
+        duration: 0.45,
+      },
+    },
+  };
+
   return (
     <header
       className={`
@@ -142,7 +168,7 @@ export default function Header() {
           >
             <img
               src={logoImage}
-              alt="Verônica Fernandes"
+              alt="Vanessa Ferraz"
               loading="eager"
               decoding="async"
               className="h-auto w-[220px] md:w-[280px] lg:w-[250px]"
@@ -221,60 +247,85 @@ export default function Header() {
       <AnimatePresence>
         {isMobile && isMobileMenuOpen && (
           <>
+            {/* Overlay */}
             <motion.div
-              className="fixed inset-0 z-[999] bg-white/10 backdrop-blur-xs"
+              className="fixed inset-0 z-[999] bg-black/20 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
               onClick={() => setIsMobileMenuOpen(false)}
             />
 
+            {/* Menu */}
             <motion.nav
               aria-label="Menu móvel"
-              className="fixed right-0 top-0 z-[1000] flex h-dvh w-[85%] max-w-[380px] flex-col bg-white px-8 pt-24 pb-8 shadow-[0_20px_80px_rgba(0,0,0,0.12)]"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              className="fixed inset-0 z-[1000] flex h-dvh w-full flex-col bg-white px-8 pt-24 pb-8"
+              initial={{
+                y: "-100%",
+                scale: 0.98,
+              }}
+              animate={{
+                y: 0,
+                scale: 1,
+              }}
+              exit={{
+                y: "-100%",
+                scale: 0.98,
+              }}
               transition={{
-                duration: 0.45,
+                duration: 0.55,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
+              {/* Botão fechar */}
               <button
                 aria-label="Fechar menu"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="absolute right-5 cursor-pointer top-5 text-(--gold-deep) transition-transform duration-300 hover:rotate-90"
+                className="absolute top-6 right-6 cursor-pointer text-(--gold-deep) transition-all duration-300 hover:rotate-90 hover:scale-110"
               >
-                <X size={26} />
+                <X size={28} />
               </button>
 
-              <div className="flex flex-1 flex-col">
+              {/* Navegação */}
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="show"
+                className="flex flex-1 flex-col justify-between"
+              >
                 <div>
                   {navItems.map((item) => {
                     const active = activeSection === item.id;
 
                     return (
-                      <a
+                      <motion.a
+                        variants={itemVariants}
                         key={item.id}
                         href={`#${item.id}`}
                         onClick={(e) => {
                           e.preventDefault();
                           scrollToSection(item.id);
                         }}
-                        className={`group flex items-center justify-between border-b border-[#E8DDC9] py-6 text-[2rem] font-light transition-all duration-300 ${active ? "text-(--gold-deep)" : "text-(--foreground) hover:text-(--gold-deep)"}`}
+                        className={`group flex items-center justify-between border-b border-[#E8DDC9] py-6 text-[2rem] font-light transition-all duration-300 ${
+                          active
+                            ? "text-(--gold-deep)"
+                            : "text-(--foreground) hover:text-(--gold-deep)"
+                        }`}
                       >
                         <span className="transition-transform duration-300 group-hover:translate-x-3">
                           {item.label}
                         </span>
-                      </a>
+                      </motion.a>
                     );
                   })}
                 </div>
 
-                <div className="mt-auto pt-10">
+                {/* CTA */}
+                <motion.div variants={itemVariants} className="pt-10">
                   <Button
                     asChild
-                    className="h-14 w-full rounded-lg cursor-pointer bg-(--gold-deep) text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:brightness-110 hover:shadow-[0_12px_30px_rgba(155,117,56,0.25)]"
+                    className="h-14 w-full cursor-pointer rounded-lg bg-(--gold-deep) text-sm font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:brightness-110 hover:shadow-[0_12px_30px_rgba(155,117,56,0.25)]"
                   >
                     <a
                       href={WHATSAPP_LINK}
@@ -284,8 +335,8 @@ export default function Header() {
                       Agendar consulta
                     </a>
                   </Button>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             </motion.nav>
           </>
         )}

@@ -13,7 +13,7 @@ const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
   WHATSAPP_TEXT,
 )}`;
 
-const MAPS_LINK = "https://maps.app.goo.gl/TBEZwSznr4E8xvRW7";
+// const MAPS_LINK = "https://maps.app.goo.gl/TBEZwSznr4E8xvRW7";
 
 const Contact = () => {
   return (
